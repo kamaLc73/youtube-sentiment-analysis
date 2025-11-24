@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Sentiment API - Test Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #059669;
+            --success-light: #ecfdf5;
+            --warning: #d97706;
+            --warning-light: #fffbeb;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h2 {
+            color: var(--dark);
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p.subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .endpoint {
+            background: var(--light);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .method {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .method.get {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .method.post {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 15px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #047857 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-success:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            resize: vertical;
+            margin-top: 10px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .response.success {
+            background: var(--success-light);
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        .response.error {
+            background: var(--danger-light);
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .response.info {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: #1e40af;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .status-indicator.online {
+            background: var(--success);
+            box-shadow: 0 0 12px rgba(5, 150, 105, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.offline {
+            background: var(--danger);
+            box-shadow: 0 0 8px rgba(220, 38, 38, 0.4);
+        }
+
+        .status-indicator.loading {
+            background: var(--warning);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(37, 99, 235, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .examples {
+            background: #fffbeb;
+            border: 2px solid var(--warning);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .examples h4 {
+            color: #92400e;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .examples pre {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 968px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>YouTube Sentiment Analysis</h1>
+            <p>Analyze the sentiment of YouTube comments with our AI-powered API</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- LEFT SIDE: Sentiment Analysis -->
+            <div class="card">
+                <h2>Sentiment Analysis</h2>
+                <p class="subtitle">Analyze sentiment of one or more comments</p>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/predict_batch</span>
+                    </div>
+                </div>
+
+                <div class="examples">
+                    <h4>💡 How to use:</h4>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">
+                        Enter one comment per line
+                    </p>
+                    <pre>This video is absolutely amazing!
+Not bad, could be better
+Worst video ever, waste of time</pre>
+                </div>
+
+                <textarea id="commentsInput" placeholder='This video is absolutely amazing!
+Not bad, could be better
+Worst video ever, waste of time'></textarea>
+                
+                <button class="btn btn-primary" onclick="predictSentiment()">
+                    Analyze Comments
+                </button>
+
+                <div class="stats hidden" id="predictStats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="positiveCount" style="color: #28a745;">0</div>
+                        <div class="stat-label">Positive</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="neutralCount" style="color: #6c757d;">0</div>
+                        <div class="stat-label">Neutral</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="negativeCount" style="color: #dc3545;">0</div>
+                        <div class="stat-label">Negative</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: Results & Health -->
+            <div class="card">
+                <h2>Results & Status</h2>
+                <p class="subtitle">Real-time API status and analysis results</p>
+
+                <!-- Health Check Section -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="status-indicator" id="healthStatus"></span>
+                        <span style="font-weight: 600; color: var(--dark);">API Health</span>
+                    </div>
+                    <button class="btn btn-success" onclick="checkHealth()">
+                        Check Status
+                    </button>
+                </div>
+
+                <div id="healthResponse" class="response hidden"></div>
+
+                <!-- Analysis Results -->
+                <div id="predictResponse" class="response hidden"></div>
+
+                <!-- Quick Stats -->
+                <div class="stats" style="margin-top: 20px;">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalAnalyzed">0</div>
+                        <div class="stat-label">Total Analyzed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgResponseTime">0ms</div>
+                        <div class="stat-label">Avg Response</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="successRate">100%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let apiBaseUrl = 'http://localhost:8000';
+        
+        let apiMetrics = {
+            startTime: Date.now(),
+            totalRequests: 0,
+            successfulRequests: 0,
+            totalAnalyzed: 0,
+            responseTimes: [],
+            lastAnalysis: null
+        };
+
+        window.onload = function() {
+            checkHealth();
+            updateMetricsDisplay();
+        };
+
+        function updateMetricsDisplay() {
+            document.getElementById('totalAnalyzed').textContent = apiMetrics.totalAnalyzed;
+            
+            const avgResponseTime = apiMetrics.responseTimes.length > 0 ? 
+                Math.round(apiMetrics.responseTimes.reduce((a, b) => a + b, 0) / apiMetrics.responseTimes.length) : 0;
+            document.getElementById('avgResponseTime').textContent = `${avgResponseTime}ms`;
+            
+            const successRate = apiMetrics.totalRequests > 0 ? 
+                Math.round((apiMetrics.successfulRequests / apiMetrics.totalRequests) * 100) : 100;
+            document.getElementById('successRate').textContent = `${successRate}%`;
+        }
+
+        async function checkHealth() {
+            const responseDiv = document.getElementById('healthResponse');
+            const statusIndicator = document.getElementById('healthStatus');
+            const button = document.querySelector('.btn-success');
+            
+            apiMetrics.totalRequests++;
+            
+            try {
+                responseDiv.className = 'response info';
+                responseDiv.classList.remove('hidden');
+                responseDiv.innerHTML = '<div class="loading"></div>Checking API status...';
+                statusIndicator.className = 'status-indicator loading';
+                button.disabled = true;
+                button.innerHTML = '<div class="loading"></div>Checking...';
+
+                const response = await fetch(`${apiBaseUrl}/health`);
+                const data = await response.json();
+
+                if (response.ok && data.status === 'healthy') {
+                    apiMetrics.successfulRequests++;
+                    responseDiv.className = 'response success';
+                    statusIndicator.className = 'status-indicator online';
+                } else {
+                    responseDiv.className = 'response error';
+                    statusIndicator.className = 'status-indicator offline';
+                }
+
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                updateMetricsDisplay();
+                
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.textContent = `Error: ${error.message}\n\nMake sure the API is running on ${apiBaseUrl}`;
+                statusIndicator.className = 'status-indicator offline';
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Check Status';
+            }
+        }
+
+        async function predictSentiment() {
+            const responseDiv = document.getElementById('predictResponse');
+            const statsDiv = document.getElementById('predictStats');
+            const input = document.getElementById('commentsInput').value.trim();
+            const button = document.querySelector('.btn-primary');
+            
+            if (!input) {
+                alert('Please enter comments (one per line)');
+                return;
+            }
+
+            try {
+                const comments = input.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0);
+                
+                if (comments.length === 0) {
+                    throw new Error('No valid comments found');
+                }
+                
+                const jsonData = { comments: comments };
+
+                responseDiv.className = 'response info';
+                responseDiv.classList.remove('hidden');
+                responseDiv.innerHTML = '<div class="loading"></div>Analyzing comments...';
+                statsDiv.classList.add('hidden');
+                button.disabled = true;
+                button.innerHTML = '<div class="loading"></div>Analyzing...';
+
+                apiMetrics.totalRequests++;
+
+                const startTime = Date.now();
+                const response = await fetch(`${apiBaseUrl}/predict_batch`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(jsonData)
+                });
+
+                const data = await response.json();
+                const responseTime = Date.now() - startTime;
+
+                if (response.ok) {
+                    apiMetrics.successfulRequests++;
+                    responseDiv.className = 'response success';
+                    responseDiv.textContent = JSON.stringify(data, null, 2);
+
+                    apiMetrics.totalAnalyzed += data.predictions.length;
+                    apiMetrics.responseTimes.push(responseTime);
+                    if (apiMetrics.responseTimes.length > 10) {
+                        apiMetrics.responseTimes.shift();
+                    }
+                    apiMetrics.lastAnalysis = Date.now();
+
+                    statsDiv.classList.remove('hidden');
+                    document.getElementById('positiveCount').textContent = data.statistics.positive_count;
+                    document.getElementById('neutralCount').textContent = data.statistics.neutral_count;
+                    document.getElementById('negativeCount').textContent = data.statistics.negative_count;
+                } else {
+                    responseDiv.className = 'response error';
+                    responseDiv.textContent = `Error ${response.status}: ${JSON.stringify(data, null, 2)}`;
+                    statsDiv.classList.add('hidden');
+                }
+                
+                updateMetricsDisplay();
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.textContent = `Error: ${error.message}`;
+                statsDiv.classList.add('hidden');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Analyze Comments';
+            }
+        }
+
+        document.getElementById('commentsInput').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                predictSentiment();
+            }
+        });
+    </script>
+</body>
+</html>

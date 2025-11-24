@@ -1,0 +1,42 @@
+2025-11-24 20:33:43,994 api INFO Health check requested
+2025-11-24 20:33:43,996 api INFO Health check passed: model and vectorizer are working
+2025-11-24 20:34:27,906 api INFO Batch prediction requested with 3 comments
+2025-11-24 20:34:27,908 api INFO Batch prediction completed successfully in 2.01ms. Results: {'total_comments': 3, 'negative_count': 0, 'neutral_count': 2, 'positive_count': 1, 'negative_percentage': 0.0, 'neutral_percentage': 66.66666666666666, 'positive_percentage': 33.33333333333333}
+2025-11-24 20:34:37,801 api INFO Batch prediction requested with 3 comments
+2025-11-24 20:34:37,802 api INFO Batch prediction completed successfully in 1.58ms. Results: {'total_comments': 3, 'negative_count': 0, 'neutral_count': 2, 'positive_count': 1, 'negative_percentage': 0.0, 'neutral_percentage': 66.66666666666666, 'positive_percentage': 33.33333333333333}
+2025-11-24 20:34:48,781 api INFO Batch prediction requested with 2 comments
+2025-11-24 20:34:48,783 api INFO Batch prediction completed successfully in 2.01ms. Results: {'total_comments': 2, 'negative_count': 1, 'neutral_count': 0, 'positive_count': 1, 'negative_percentage': 50.0, 'neutral_percentage': 0.0, 'positive_percentage': 50.0}
+2025-11-24 20:35:28,010 api INFO Health check requested
+2025-11-24 20:35:28,011 api INFO Health check passed: model and vectorizer are working
+2025-11-24 20:36:13,353 api INFO Health check requested
+2025-11-24 20:36:13,354 api INFO Health check passed: model and vectorizer are working
+2025-11-24 20:36:15,836 api INFO Batch prediction requested with 19 comments
+2025-11-24 20:36:15,838 api INFO Batch prediction completed successfully in 1.99ms. Results: {'total_comments': 19, 'negative_count': 0, 'neutral_count': 10, 'positive_count': 9, 'negative_percentage': 0.0, 'neutral_percentage': 52.63157894736842, 'positive_percentage': 47.368421052631575}
+2025-11-24 20:36:19,673 api INFO Batch prediction requested with 40 comments
+2025-11-24 20:36:19,675 api INFO Batch prediction completed successfully in 2.51ms. Results: {'total_comments': 40, 'negative_count': 1, 'neutral_count': 16, 'positive_count': 23, 'negative_percentage': 2.5, 'neutral_percentage': 40.0, 'positive_percentage': 57.49999999999999}
+2025-11-24 20:36:21,922 api INFO Batch prediction requested with 40 comments
+2025-11-24 20:36:21,925 api INFO Batch prediction completed successfully in 2.51ms. Results: {'total_comments': 40, 'negative_count': 1, 'neutral_count': 16, 'positive_count': 23, 'negative_percentage': 2.5, 'neutral_percentage': 40.0, 'positive_percentage': 57.49999999999999}
+2025-11-24 20:36:23,718 api INFO Batch prediction requested with 51 comments
+2025-11-24 20:36:23,723 api INFO Batch prediction completed successfully in 5.11ms. Results: {'total_comments': 51, 'negative_count': 1, 'neutral_count': 23, 'positive_count': 27, 'negative_percentage': 1.9607843137254901, 'neutral_percentage': 45.09803921568628, 'positive_percentage': 52.94117647058824}
+2025-11-24 20:36:38,290 api INFO Health check requested
+2025-11-24 20:36:38,292 api INFO Health check passed: model and vectorizer are working
+2025-11-24 20:36:39,344 api INFO Batch prediction requested with 25 comments
+2025-11-24 20:36:39,347 api INFO Batch prediction completed successfully in 2.51ms. Results: {'total_comments': 25, 'negative_count': 3, 'neutral_count': 17, 'positive_count': 5, 'negative_percentage': 12.0, 'neutral_percentage': 68.0, 'positive_percentage': 20.0}
+2025-11-24 20:36:41,387 api INFO Batch prediction requested with 44 comments
+2025-11-24 20:36:41,390 api INFO Batch prediction completed successfully in 3.03ms. Results: {'total_comments': 44, 'negative_count': 8, 'neutral_count': 28, 'positive_count': 8, 'negative_percentage': 18.181818181818183, 'neutral_percentage': 63.63636363636363, 'positive_percentage': 18.181818181818183}
+2025-11-24 20:36:43,163 api INFO Batch prediction requested with 56 comments
+2025-11-24 20:36:43,166 api INFO Batch prediction completed successfully in 2.50ms. Results: {'total_comments': 56, 'negative_count': 10, 'neutral_count': 36, 'positive_count': 10, 'negative_percentage': 17.857142857142858, 'neutral_percentage': 64.28571428571429, 'positive_percentage': 17.857142857142858}
+2025-11-24 20:36:44,536 api INFO Batch prediction requested with 60 comments
+2025-11-24 20:36:44,538 api INFO Batch prediction completed successfully in 2.52ms. Results: {'total_comments': 60, 'negative_count': 11, 'neutral_count': 39, 'positive_count': 10, 'negative_percentage': 18.333333333333332, 'neutral_percentage': 65.0, 'positive_percentage': 16.666666666666664}
+2025-11-24 20:36:46,394 api INFO Batch prediction requested with 72 comments
+2025-11-24 20:36:46,395 api INFO Batch prediction completed successfully in 1.51ms. Results: {'total_comments': 72, 'negative_count': 13, 'neutral_count': 46, 'positive_count': 13, 'negative_percentage': 18.055555555555554, 'neutral_percentage': 63.888888888888886, 'positive_percentage': 18.055555555555554}
+2025-11-24 20:37:24,767 api INFO Health check requested
+2025-11-24 20:37:24,768 api INFO Health check passed: model and vectorizer are working
+2025-11-24 20:37:25,309 api INFO Batch prediction requested with 79 comments
+2025-11-24 20:37:25,310 api INFO Batch prediction completed successfully in 1.01ms. Results: {'total_comments': 79, 'negative_count': 14, 'neutral_count': 52, 'positive_count': 13, 'negative_percentage': 17.72151898734177, 'neutral_percentage': 65.82278481012658, 'positive_percentage': 16.455696202531644}
+2025-11-24 20:37:30,798 api INFO Batch prediction requested with 98 comments
+2025-11-24 20:37:30,802 api INFO Batch prediction completed successfully in 3.61ms. Results: {'total_comments': 98, 'negative_count': 18, 'neutral_count': 65, 'positive_count': 15, 'negative_percentage': 18.367346938775512, 'neutral_percentage': 66.3265306122449, 'positive_percentage': 15.306122448979592}
+2025-11-24 20:37:32,618 api INFO Batch prediction requested with 98 comments
+2025-11-24 20:37:32,621 api INFO Batch prediction completed successfully in 3.01ms. Results: {'total_comments': 98, 'negative_count': 18, 'neutral_count': 65, 'positive_count': 15, 'negative_percentage': 18.367346938775512, 'neutral_percentage': 66.3265306122449, 'positive_percentage': 15.306122448979592}
+2025-11-24 20:37:40,581 api INFO Batch prediction requested with 100 comments
+2025-11-24 20:37:40,584 api INFO Batch prediction completed successfully in 3.52ms. Results: {'total_comments': 100, 'negative_count': 18, 'neutral_count': 67, 'positive_count': 15, 'negative_percentage': 18.0, 'neutral_percentage': 67.0, 'positive_percentage': 15.0}

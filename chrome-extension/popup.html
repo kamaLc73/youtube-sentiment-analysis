@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Sentiment Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Sentiment Analyzer</h1>
+      <div class="controls">
+        <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Messages -->
+    <div id="status" class="status hidden"></div>
+    <div id="error" class="error hidden"></div>
+
+    <!-- Action Button -->
+    <div class="action-section">
+      <button id="analyze-btn" class="btn btn-primary">Analyze Comments</button>
+    </div>
+
+    <!-- Statistics -->
+    <div id="statistics" class="statistics hidden">
+      <div class="stat-grid">
+        <div class="stat-card positive">
+          <div class="stat-value" id="positive-count">0</div>
+          <div class="stat-label">Positive</div>
+        </div>
+        
+        <div class="stat-card neutral">
+          <div class="stat-value" id="neutral-count">0</div>
+          <div class="stat-label">Neutral</div>
+        </div>
+        
+        <div class="stat-card negative">
+          <div class="stat-value" id="negative-count">0</div>
+          <div class="stat-label">Negative</div>
+        </div>
+      </div>
+
+      <div class="sentiment-bar">
+        <div class="bar-segment positive" id="positive-bar"></div>
+        <div class="bar-segment neutral" id="neutral-bar"></div>
+        <div class="bar-segment negative" id="negative-bar"></div>
+      </div>
+
+      <div class="meta-info">
+        <span id="totalComments">0 comments analyzed</span>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div id="filters" class="filters hidden">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="positive">Positive</button>
+        <button class="filter-btn" data-filter="neutral">Neutral</button>
+        <button class="filter-btn" data-filter="negative">Negative</button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="results hidden">
+      <div id="comments-list" class="comments-list"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

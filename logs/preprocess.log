@@ -1,0 +1,32 @@
+2025-11-24 20:32:31,671 preprocess INFO [DOWNLOAD] Loading raw data...
+2025-11-24 20:32:31,764 preprocess INFO [SUCCESS] 37249 commentaires chargés
+2025-11-24 20:32:31,767 preprocess INFO 
+[CLEAN] Cleaning texts...
+2025-11-24 20:32:32,266 preprocess INFO    Removed 268 empty or too short texts
+2025-11-24 20:32:32,271 preprocess INFO 
+[STATS] Exploratory data analysis
+2025-11-24 20:32:32,271 preprocess INFO ============================================================
+2025-11-24 20:32:32,271 preprocess INFO 
+1. Class distribution:
+2025-11-24 20:32:32,272 preprocess INFO    Negative  :  8277 (22.38%)
+2025-11-24 20:32:32,273 preprocess INFO    Neutral   : 12875 (34.82%)
+2025-11-24 20:32:32,273 preprocess INFO    Positive  : 15829 (42.80%)
+2025-11-24 20:32:32,273 preprocess INFO 
+2. Text length statistics:
+2025-11-24 20:32:32,282 preprocess INFO    Average length: 180.63 characters
+2025-11-24 20:32:32,283 preprocess INFO    Median length: 79.00 characters
+2025-11-24 20:32:32,284 preprocess INFO    Min: 3 | Max: 8664
+2025-11-24 20:32:32,284 preprocess INFO 
+3. Sample texts by sentiment:
+2025-11-24 20:32:32,287 preprocess INFO 
+   Negative:
+2025-11-24 20:32:32,287 preprocess INFO    'seriously don say thing first all they won get its too complex explain normal people anyway and they...'
+2025-11-24 20:32:32,290 preprocess INFO 
+   Neutral:
+2025-11-24 20:32:32,290 preprocess INFO    'what you have learned yours and only yours what you want teach different focus the goal not the wrap...'
+2025-11-24 20:32:32,292 preprocess INFO 
+   Positive:
+2025-11-24 20:32:32,293 preprocess INFO    'family mormon have never tried explain them they still stare puzzled from time time like some kind s...'
+2025-11-24 20:32:32,449 preprocess INFO 
+[SUCCESS] Cleaned data saved: data\processed\reddit_clean.csv
+2025-11-24 20:32:32,450 preprocess INFO    Final number of comments: 36981
