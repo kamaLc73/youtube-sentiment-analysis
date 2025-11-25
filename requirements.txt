@@ -17,7 +17,7 @@ matplotlib==3.8.2
 seaborn==0.13.0
 
 # HTTP Requests
-requests==2.31.0
+requests==2.31.0j
 
 # Development Tools
 pytest==7.4.3

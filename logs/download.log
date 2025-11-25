@@ -1,13 +1,13 @@
-2025-11-24 20:30:59,138 download INFO [DOWNLOAD] Downloading Reddit dataset...
-2025-11-24 20:31:30,829 download INFO [SUCCESS] Dataset downloaded successfully: C:\Users\kamal\Desktop\TP 3 CLOUD\youtube-sentiment-analysis\data\raw\reddit.csv
-2025-11-24 20:31:30,924 download INFO 
+2025-11-25 00:46:07,020 download INFO [DOWNLOAD] Downloading Reddit dataset...
+2025-11-25 00:46:09,333 download INFO [SUCCESS] Dataset downloaded successfully: C:\Users\kamal\Desktop\TP 3 CLOUD\youtube-sentiment-analysis\data\raw\reddit.csv
+2025-11-25 00:46:09,428 download INFO 
 [STATS] Dataset statistics:
-2025-11-24 20:31:30,924 download INFO   - Total number of comments: 37249
-2025-11-24 20:31:30,925 download INFO   - Columns: ['clean_comment', 'category']
-2025-11-24 20:31:30,925 download INFO 
+2025-11-25 00:46:09,428 download INFO   - Total number of comments: 37249
+2025-11-25 00:46:09,428 download INFO   - Columns: ['clean_comment', 'category']
+2025-11-25 00:46:09,429 download INFO 
   Label distribution:
-2025-11-24 20:31:30,930 download INFO     Negative   (-1):  8277 (22.22%)
-2025-11-24 20:31:30,930 download INFO     Neutral    ( 0): 13142 (35.28%)
-2025-11-24 20:31:30,930 download INFO     Positive   ( 1): 15830 (42.50%)
-2025-11-24 20:31:30,932 download INFO 
+2025-11-25 00:46:09,433 download INFO     Negative   (-1):  8277 (22.22%)
+2025-11-25 00:46:09,433 download INFO     Neutral    ( 0): 13142 (35.28%)
+2025-11-25 00:46:09,433 download INFO     Positive   ( 1): 15830 (42.50%)
+2025-11-25 00:46:09,435 download INFO 
 [SUCCESS] Dataset ready for processing!

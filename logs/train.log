@@ -1,28 +1,28 @@
-2025-11-24 20:32:44,362 train INFO ============================================================
-2025-11-24 20:32:44,364 train INFO [START] MODEL TRAINING
-2025-11-24 20:32:44,364 train INFO ============================================================
-2025-11-24 20:32:44,364 train INFO [DOWNLOAD] Loading data...
-2025-11-24 20:32:44,469 train INFO [SUCCESS] 36981 comments loaded
-2025-11-24 20:32:44,469 train INFO 
+2025-11-25 00:46:44,611 train INFO ============================================================
+2025-11-25 00:46:44,611 train INFO [START] MODEL TRAINING
+2025-11-25 00:46:44,611 train INFO ============================================================
+2025-11-25 00:46:44,611 train INFO [DOWNLOAD] Loading data...
+2025-11-25 00:46:44,706 train INFO [SUCCESS] 36981 comments loaded
+2025-11-25 00:46:44,706 train INFO 
 [STATS] Data split (test_size=0.2)...
-2025-11-24 20:32:44,482 train INFO    Train: 29584 | Test: 7397
-2025-11-24 20:32:44,483 train INFO 
+2025-11-25 00:46:44,716 train INFO    Train: 29584 | Test: 7397
+2025-11-25 00:46:44,716 train INFO 
 [VECTORIZE] Creating TF-IDF vectorizer...
-2025-11-24 20:32:46,889 train INFO [SUCCESS] Vocabulary: 5000 words
-2025-11-24 20:32:46,890 train INFO    Shape train: (29584, 5000)
-2025-11-24 20:32:46,891 train INFO 
+2025-11-25 00:46:47,312 train INFO [SUCCESS] Vocabulary: 5000 words
+2025-11-25 00:46:47,312 train INFO    Shape train: (29584, 5000)
+2025-11-25 00:46:47,313 train INFO 
 [MODEL] Training Logistic Regression...
-2025-11-24 20:32:46,892 train INFO    Optimizing hyperparameters with GridSearch...
-2025-11-24 20:32:53,098 train INFO [SUCCESS] Best parameters: {'C': 10.0, 'max_iter': 200, 'penalty': 'l2', 'solver': 'lbfgs'}
-2025-11-24 20:32:53,099 train INFO 
+2025-11-25 00:46:47,313 train INFO    Optimizing hyperparameters with GridSearch...
+2025-11-25 00:46:53,032 train INFO [SUCCESS] Best parameters: {'C': 10.0, 'max_iter': 200, 'penalty': 'l2', 'solver': 'lbfgs'}
+2025-11-25 00:46:53,032 train INFO 
 [EVAL] Evaluating model...
-2025-11-24 20:32:53,104 train INFO 
+2025-11-25 00:46:53,038 train INFO 
 [SUCCESS] Results:
-2025-11-24 20:32:53,105 train INFO    Accuracy: 0.8836 (88.36%)
-2025-11-24 20:32:53,105 train INFO    F1-Score (weighted): 0.8822
-2025-11-24 20:32:53,105 train INFO 
+2025-11-25 00:46:53,038 train INFO    Accuracy: 0.8836 (88.36%)
+2025-11-25 00:46:53,039 train INFO    F1-Score (weighted): 0.8822
+2025-11-25 00:46:53,039 train INFO 
 [STATS] Report by class:
-2025-11-24 20:32:53,116 train INFO 
+2025-11-25 00:46:53,051 train INFO 
               precision    recall  f1-score   support
 
 Négatif (-1)       0.85      0.76      0.80      1656
@@ -33,22 +33,22 @@ Négatif (-1)       0.85      0.76      0.80      1656
    macro avg       0.88      0.87      0.87      7397
 weighted avg       0.88      0.88      0.88      7397
 
-2025-11-24 20:32:53,647 train INFO 
+2025-11-25 00:46:53,473 train INFO 
 [STATS] Confusion matrix saved: logs\confusion_matrix.png
-2025-11-24 20:32:53,648 train INFO 
+2025-11-25 00:46:53,474 train INFO 
 [TIME] Inference speed test:
-2025-11-24 20:32:53,649 train INFO    Time for 50 comments: 1.50ms
-2025-11-24 20:32:53,649 train INFO    [SUCCESS] Performance acceptable (< 100ms)
-2025-11-24 20:32:53,649 train INFO 
+2025-11-25 00:46:53,474 train INFO    Time for 50 comments: 0.00ms
+2025-11-25 00:46:53,474 train INFO    [SUCCESS] Performance acceptable (< 100ms)
+2025-11-25 00:46:53,475 train INFO 
 [SUCCESS] Performance criteria verification:
-2025-11-24 20:32:53,649 train INFO    [OK] Accuracy: 0.8836 >= 0.80
-2025-11-24 20:32:53,650 train INFO    [OK] F1-score Négatif: 0.7999 >= 0.75
-2025-11-24 20:32:53,650 train INFO    [OK] F1-score Neutre: 0.9204 >= 0.75
-2025-11-24 20:32:53,650 train INFO    [OK] F1-score Positif: 0.8941 >= 0.75
-2025-11-24 20:32:53,652 train INFO 
+2025-11-25 00:46:53,475 train INFO    [OK] Accuracy: 0.8836 >= 0.80
+2025-11-25 00:46:53,475 train INFO    [OK] F1-score Négatif: 0.7999 >= 0.75
+2025-11-25 00:46:53,476 train INFO    [OK] F1-score Neutre: 0.9204 >= 0.75
+2025-11-25 00:46:53,476 train INFO    [OK] F1-score Positif: 0.8941 >= 0.75
+2025-11-25 00:46:53,477 train INFO 
 [SAVE] Model saved: models\sentiment_model.joblib
-2025-11-24 20:32:54,571 train INFO [SAVE] Vectoriseur sauvegardé: models\vectorizer.joblib
-2025-11-24 20:32:54,572 train INFO 
+2025-11-25 00:46:54,353 train INFO [SAVE] Vectoriseur sauvegardé: models\vectorizer.joblib
+2025-11-25 00:46:54,353 train INFO 
 ============================================================
-2025-11-24 20:32:54,572 train INFO [SUCCESS] TRAINING COMPLETED SUCCESSFULLY!
-2025-11-24 20:32:54,572 train INFO ============================================================
+2025-11-25 00:46:54,354 train INFO [SUCCESS] TRAINING COMPLETED SUCCESSFULLY!
+2025-11-25 00:46:54,354 train INFO ============================================================
